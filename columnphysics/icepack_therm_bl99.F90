@@ -864,6 +864,14 @@
             kilyr(k) = kice + betak*zSin(k)/min(-puny,zTin(k))
             kilyr(k) = max (kilyr(k), kimin)
          enddo                     ! nilyr
+      else if (conduct == 'cfplab')then
+         ! Stewart et al CFP Lab 2026 'cfplab'
+         do k = 1, nilyr
+            kilyr(k) = (2.11_dbl_kind - 0.011_dbl_kind*zTin(k) &
+                     - 1.076_dbl_kind*zSin(k)/min(-puny,zTin(k))) &
+                     * rhoi / 917._dbl_kind
+            kilyr(k) = max (kilyr(k), kimin)
+         enddo                     ! nilyr
       else
          ! Pringle et al JGR 2007 'bubbly brine'
          do k = 1, nilyr
