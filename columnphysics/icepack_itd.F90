@@ -1069,6 +1069,7 @@
          first_ice    ! For bgc tracers.  Set to true if zapping ice
 
       ! local variables
+      real (kind=dbl_kind) :: aicenmin = 1.0e-5 ! Cutoff concentration for zapping
 
       integer (kind=int_kind) :: &
          n, k, it, & !counting indices
@@ -1091,7 +1092,7 @@
 
       zap_category(:) = .false.
       do n = 1, ncat
-         if ( abs(aicen(n)) <= puny .and. &
+         if ( abs(aicen(n)) <= aicenmin .and. &
              (abs(aicen(n)) /= c0 .or. abs(vicen(n)) /= c0 .or. abs(vsnon(n)) /= c0)) then
             zap_category(n) = .true.
          endif

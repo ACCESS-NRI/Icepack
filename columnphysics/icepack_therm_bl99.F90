@@ -273,7 +273,7 @@
       !-----------------------------------------------------------------
 !mclaren: Should there be an if calc_Tsfc statement here then??
 
-      if (sw_redist) then
+      if ((sw_redist) .and. (calc_Tsfc)) then
 
       do k = 1, nilyr
 
