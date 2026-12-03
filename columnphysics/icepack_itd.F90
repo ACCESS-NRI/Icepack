@@ -1099,7 +1099,7 @@
 
       zap_residual = .false.
       if (aice      < max(itd_area_min, puny) .or. &
-          aice*rhoi < max(itd_mass_min, puny)) zap_residual = .true. ! all categories
+          vice*rhoi < max(itd_mass_min, puny)) zap_residual = .true. ! all categories
 
       !-----------------------------------------------------------------
       ! I. Zap categories with very small areas.
