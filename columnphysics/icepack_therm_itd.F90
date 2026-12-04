@@ -1866,6 +1866,7 @@
       subroutine icepack_step_therm2(dt,           hin_max,       &
                                      aicen,                       &
                                      vicen,        vsnon,         &
+                                     vice,         vsno,          &
                                      aicen_init,   vicen_init,    &
                                      trcrn,                       &
                                      aice0,        aice,          &
@@ -1923,6 +1924,10 @@
          rsiden   , & ! fraction of ice that melts laterally
          salinz   , & ! initial salinity profile
          ocean_bio    ! ocean concentration of biological tracer
+
+      real (kind=dbl_kind), intent(in) :: &
+         vice     , & ! total volume per unit area of ice    (m)
+         vsno         ! total volume per unit area of snow   (m)
 
       real (kind=dbl_kind), intent(inout) :: &
          aice     , & ! sea ice concentration
@@ -2157,6 +2162,7 @@
       call cleanup_itd (dt,                   hin_max,          &
                         aicen,                trcrn(1:ntrcr,:), &
                         vicen,                vsnon,            &
+                        vice,                 vsno,             &
                         aice0,                aice,             &
                         tr_aero,                                &
                         tr_pond_topo,                           &

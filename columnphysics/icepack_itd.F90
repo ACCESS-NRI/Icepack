@@ -765,6 +765,7 @@
       subroutine cleanup_itd (dt,          hin_max,    &
                               aicen,       trcrn,      &
                               vicen,       vsnon,      &
+                              vice,        vsno,       &
                               aice0,       aice,       &
                               tr_aero,                 &
                               tr_pond_topo,            &
@@ -793,6 +794,10 @@
 
       real (kind=dbl_kind), dimension (:,:), intent(inout) :: &
          trcrn     ! ice tracers
+
+      real (kind=dbl_kind), intent(in) :: &
+         vice  , & ! total volume per unit area of ice    (m)
+         vsno      ! total volume per unit area of snow   (m)
 
       real (kind=dbl_kind), intent(inout) :: &
          aice  , & ! total ice concentration
@@ -943,6 +948,7 @@
                                aice,         aice0,         &
                                aicen,        trcrn,         &
                                vicen,        vsnon,         &
+                               vice,         vsno,          &
                                dfpond,                      &
                                dfresh,       dfsalt,        &
                                dfhocn,                      &
@@ -1019,6 +1025,7 @@
                                   aice,      aice0,        &
                                   aicen,     trcrn,        &
                                   vicen,     vsnon,        &
+                                  vice,      vsno,         &
                                   dfpond,                  &
                                   dfresh,    dfsalt,       &
                                   dfhocn,                  &
@@ -1029,6 +1036,8 @@
                                   dflux_bio, Tf            )
 
       real (kind=dbl_kind), intent(in) :: &
+         vice     , & ! total volume per unit area of ice   (m)
+         vsno     , & ! total volume per unit area of snow   (m)
          dt           ! time step
 
       real (kind=dbl_kind), intent(inout) :: &
@@ -1099,7 +1108,7 @@
 
       zap_residual = .false.
       if (aice      < max(itd_area_min, puny) .or. &
-          vice*rhoi < max(itd_mass_min, puny)) zap_residual = .true. ! all categories
+          vice*rhoi + vsno+rhos < max(itd_mass_min, puny)) zap_residual = .true. ! all categories
 
       !-----------------------------------------------------------------
       ! I. Zap categories with very small areas.

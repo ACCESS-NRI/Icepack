@@ -1742,6 +1742,7 @@
                                     aicen,                       &
                                     trcrn,                       &
                                     vicen,        vsnon,         &
+                                    vice,         vsno,          &
                                     aice0,        trcr_depend,   &
                                     trcr_base,    n_trcr_strata, &
                                     nt_strata,                   &
@@ -1797,6 +1798,10 @@
          fresh    , & ! fresh water flux to ocean (kg/m^2/s)
          fsalt    , & ! salt flux to ocean (kg/m^2/s)
          fhocn        ! net heat flux to ocean (W/m^2)
+
+      real (kind=dbl_kind), intent(in) :: &
+         vice     , & ! total volume per unit area of ice    (m)
+         vsno         ! total volume per unit area of snow   (m)
 
       real (kind=dbl_kind), intent(inout), optional :: &
          closing      ! rate of closing due to divergence/shear (1/s)
@@ -1923,6 +1928,7 @@
          call cleanup_itd(dtt,                hin_max,          &
                         aicen,                trcrn,            &
                         vicen,                vsnon,            &
+                        vice,                 vsno,             &
                         aice0,                aice,             &
                         tr_aero,                                &
                         tr_pond_topo,                           &
